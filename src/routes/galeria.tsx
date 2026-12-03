@@ -12,39 +12,57 @@ export const Route = createFileRoute("/galeria")({
 const ITEMS: { id: number; title: string; imageUrl: string; description: string }[] = [
   {
     id: 1,
-    title: "Mobilização e Estrutura na Praça Comunitária",
-    imageUrl: "/images/galeria/acao-comunitaria-01.jpg",
-    description: "Vista panorâmica da estrutura montada em espaço aberto para acolhimento das famílias e recreação infantil comunitária.",
+    title: "Campanha Doe Amor, Doe Cobertor — Aquece Cuiabá",
+    imageUrl: "/images/galeria/imgi_40_67365848_2398413000202130_7524592087648436224_n.jpg",
+    description: "Entrega solidária de cobertores durante mobilização comunitária da ONG CES-MT em Cuiabá.",
   },
   {
     id: 2,
-    title: "Oficina de Recreação e Convivência Infantil",
-    imageUrl: "/images/galeria/acao-comunitaria-02.jpg",
-    description: "Espaço lúdico preparado para estimular a socialização, o brincar seguro e a integração das crianças atendidas.",
+    title: "Distribuição de Cobertores na Comunidade",
+    imageUrl: "/images/galeria/imgi_23_67179972_2398413090202121_4677560401452335104_n.jpg",
+    description: "Acolhimento direto à comunidade com entrega de cobertores para enfrentamento dos períodos de frio.",
   },
   {
     id: 3,
-    title: "Atividades Lúdicas e Integração de Jovens",
-    imageUrl: "/images/galeria/acao-comunitaria-03.jpg",
-    description: "Dinâmica recreativa ao ar livre promovendo lazer, movimento e convivência saudável entre crianças e adolescentes da comunidade.",
+    title: "Ação Solidária Aquece Cuiabá",
+    imageUrl: "/images/galeria/imgi_24_67630048_2398413186868778_1597004265266610176_n.jpg",
+    description: "Equipe de apoio e voluntários mobilizados para distribuir cobertores às famílias atendidas.",
   },
   {
     id: 4,
-    title: "Ação Social de Lazer e Cidadania para Famílias",
-    imageUrl: "/images/galeria/acao-comunitaria-04.jpg",
-    description: "Atendimento social aberto à comunidade, reunindo pais, responsáveis e crianças em um dia de cuidado e lazer gratuito.",
+    title: "Atendimento e Entrega de Cobertores",
+    imageUrl: "/images/galeria/imgi_25_67901632_2398413253535438_7430061188903337984_n.jpg",
+    description: "Registro do atendimento presencial realizado pela ONG CES-MT durante a campanha de cobertores.",
   },
   {
     id: 5,
-    title: "Acolhimento Infantil na Piscina de Bolinhas",
-    imageUrl: "/images/galeria/acao-comunitaria-05.jpg",
-    description: "Registro aproximado do cuidado e da alegria proporcionados às crianças em situação de vulnerabilidade durante a ação social.",
+    title: "Distribuição de Frutas, Verduras e Itens Essenciais",
+    imageUrl: "/images/galeria/imgi_34_513906419_24017430807873704_2801667791416435920_n.jpg",
+    description: "Atendimento às famílias cadastradas com entrega de alimentos frescos e itens de uso diário.",
   },
   {
     id: 6,
-    title: "Encontro Comunitário com as Famílias",
-    imageUrl: "/images/galeria/acao-comunitaria-06.jpg",
-    description: "Participação expressiva das famílias da comunidade compartilhando momentos de lazer, união e fortalecimento de vínculos.",
+    title: "Ação de Segurança Alimentar na Sede",
+    imageUrl: "/images/galeria/imgi_35_513881206_24017430774540374_4490550060981118365_n.jpg",
+    description: "Distribuição direta de cestas de hortaliças e suprimentos promovida pela frente de segurança alimentar.",
+  },
+  {
+    id: 7,
+    title: "Entrega de Alimentos às Famílias Cadastradas",
+    imageUrl: "/images/galeria/imgi_36_514345777_24017430784540373_6194574498334889781_n.jpg",
+    description: "Acolhimento semanal voltado à segurança alimentar de famílias acompanhadas pela instituição.",
+  },
+  {
+    id: 8,
+    title: "Apoio Solidário às Famílias Atendidas",
+    imageUrl: "/images/galeria/imgi_37_514129829_24017430717873713_6302380868680816481_n.jpg",
+    description: "Registro das entregas realizadas com respeito e proximidade junto à comunidade local.",
+  },
+  {
+    id: 9,
+    title: "Atendimento Semanal do Projeto Alimentar",
+    imageUrl: "/images/galeria/imgi_38_513684247_24017430837873701_4795398329581094983_n.jpg",
+    description: "Ação contínua de fortalecimento alimentar e cuidado humano desenvolvida pela equipe da CES-MT.",
   },
 ];
 
@@ -88,7 +106,7 @@ function Galeria() {
                   src={i.imageUrl}
                   alt={i.title}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                 />
               </button>
               <figcaption className="mt-3">
