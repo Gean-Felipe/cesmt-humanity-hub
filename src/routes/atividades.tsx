@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/atividades")({
   head: () => meta("Atividades — ONG CES-MT", "Cronograma de oficinas educativas, culturais, esportivas, capacitação e apoio psicossocial da CES-MT."),
+  loader: () => ({ initialNowIso: new Date().toISOString() }),
   component: Atividades,
 });
 
@@ -33,10 +34,12 @@ const WEEK = [
 type EventFilter = "proximos" | "encerrados" | "todos";
 
 function Atividades() {
+  const { initialNowIso } = Route.useLoaderData();
   const [filter, setFilter] = useState<EventFilter>("todos");
-  const [now, setNow] = useState<Date>(() => new Date());
+  const [now, setNow] = useState<Date>(() => new Date(initialNowIso));
 
   useEffect(() => {
+    setNow(new Date());
     const timer = setInterval(() => setNow(new Date()), 60_000);
     return () => clearInterval(timer);
   }, []);

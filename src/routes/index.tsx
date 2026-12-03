@@ -23,14 +23,14 @@ function Home() {
         <div className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 md:py-28 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-cta">ONG Cristo é o Salvador · Mato Grosso</p>
-            <h1 className="mt-5 text-5xl font-semibold leading-[1.05] md:text-7xl">Acolher pessoas.<br />Transformar vidas.</h1>
+            <h1 className="mt-5 text-4xl font-semibold leading-[1.05] sm:text-5xl md:text-7xl">Acolher pessoas.<br />Transformar vidas.</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed opacity-85">Há anos a CES-MT caminha ao lado de famílias, crianças e jovens de Mato Grosso, levando cuidado, dignidade e esperança a quem mais precisa.</p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Link to="/sobre" className="inline-flex items-center gap-2 rounded-md border border-primary-foreground/40 px-6 py-3 font-semibold hover:bg-navy-2">Conheça nosso trabalho <ArrowRight className="h-4 w-4" /></Link>
               <Link to="/contato" className="rounded-md bg-cta px-6 py-3 font-bold hover:bg-cta-hover">QUERO AJUDAR</Link>
             </div>
           </div>
-          <blockquote className="border-l-4 border-cta pl-6 font-serif text-2xl italic leading-snug opacity-90">
+          <blockquote className="border-l-4 border-cta pl-5 font-serif text-xl italic leading-snug opacity-90 sm:pl-6 sm:text-2xl">
             “Servir ao próximo é a forma mais concreta de viver a fé.”
             <footer className="mt-4 font-sans text-sm not-italic opacity-70">— Princípio da CES-MT</footer>
           </blockquote>
@@ -93,7 +93,7 @@ function Home() {
       <section className="bg-cta text-primary-foreground">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-14 sm:px-6 md:flex-row md:items-center">
           <h2 className="max-w-2xl text-3xl font-semibold">Seu tempo também transforma. Seja voluntário ou fale com a gente.</h2>
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             <Link to="/contato" className="rounded-md bg-navy px-6 py-3 font-semibold hover:bg-navy-2">Ser voluntário</Link>
             <Link to="/contato" className="rounded-md border border-primary-foreground px-6 py-3 font-semibold hover:bg-cta-hover">Contato</Link>
           </div>
