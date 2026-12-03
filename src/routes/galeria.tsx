@@ -3,69 +3,54 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { PageHero, meta } from "@/components/site/PageHero";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/galeria")({
   head: () => meta("Galeria — ONG CES-MT", "Registros das ações sociais, oficinas e eventos comunitários da ONG Cristo é o Salvador."),
   component: Galeria,
 });
 
-const CATS = ["Todas", "Ações Sociais", "Oficinas", "Eventos Comunitários"] as const;
-type Cat = (typeof CATS)[number];
-
-const ITEMS: { id: number; title: string; cat: Exclude<Cat, "Todas">; imageUrl: string; description: string }[] = [
+const ITEMS: { id: number; title: string; imageUrl: string; description: string }[] = [
   {
     id: 1,
-    title: "Entrega de cestas",
-    cat: "Ações Sociais",
+    title: "Mobilização e Estrutura na Praça Comunitária",
     imageUrl: "/images/galeria/acao-comunitaria-01.jpg",
-    description: "Atendimento direto e entrega de cestas de alimentos às famílias cadastradas pela ONG CES-MT.",
+    description: "Vista panorâmica da estrutura montada em espaço aberto para acolhimento das famílias e recreação infantil comunitária.",
   },
   {
     id: 2,
-    title: "Oficina de artes",
-    cat: "Oficinas",
+    title: "Oficina de Recreação e Convivência Infantil",
     imageUrl: "/images/galeria/acao-comunitaria-02.jpg",
-    description: "Atividades socioeducativas e oficinas comunitárias promovidas com as famílias atendidas.",
+    description: "Espaço lúdico preparado para estimular a socialização, o brincar seguro e a integração das crianças atendidas.",
   },
   {
     id: 3,
-    title: "Festa das crianças",
-    cat: "Eventos Comunitários",
+    title: "Atividades Lúdicas e Integração de Jovens",
     imageUrl: "/images/galeria/acao-comunitaria-03.jpg",
-    description: "Momento de convivência, recreação e acolhimento comunitário com crianças e famílias.",
+    description: "Dinâmica recreativa ao ar livre promovendo lazer, movimento e convivência saudável entre crianças e adolescentes da comunidade.",
   },
   {
     id: 4,
-    title: "Campanha do agasalho",
-    cat: "Ações Sociais",
+    title: "Ação Social de Lazer e Cidadania para Famílias",
     imageUrl: "/images/galeria/acao-comunitaria-04.jpg",
-    description: "Arrecadação, triagem e entrega solidária de doações para famílias em vulnerabilidade.",
+    description: "Atendimento social aberto à comunidade, reunindo pais, responsáveis e crianças em um dia de cuidado e lazer gratuito.",
   },
   {
     id: 5,
-    title: "Curso de informática",
-    cat: "Oficinas",
+    title: "Acolhimento Infantil na Piscina de Bolinhas",
     imageUrl: "/images/galeria/acao-comunitaria-05.jpg",
-    description: "Formação, aprendizado coletivo e acompanhamento pedagógico nas ações da ONG CES-MT.",
+    description: "Registro aproximado do cuidado e da alegria proporcionados às crianças em situação de vulnerabilidade durante a ação social.",
   },
   {
     id: 6,
-    title: "Natal solidário",
-    cat: "Eventos Comunitários",
+    title: "Encontro Comunitário com as Famílias",
     imageUrl: "/images/galeria/acao-comunitaria-06.jpg",
-    description: "Encontro comunitário e celebração solidária com voluntários e famílias atendidas em Cuiabá - MT.",
+    description: "Participação expressiva das famílias da comunidade compartilhando momentos de lazer, união e fortalecimento de vínculos.",
   },
 ];
 
 function Galeria() {
-  const [cat, setCat] = useState<Cat>("Todas");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const shown = cat === "Todas" ? ITEMS : ITEMS.filter((i) => i.cat === cat);
-
-  useEffect(() => {
-    setSelectedIndex(null);
-  }, [cat]);
+  const shown = ITEMS;
 
   useEffect(() => {
     if (selectedIndex === null) return;
@@ -86,15 +71,11 @@ function Galeria() {
 
   return (
     <>
-      <PageHero eyebrow="Galeria" title="Registros de quem faz acontecer.">As fotos oficiais das ações serão publicadas aqui.</PageHero>
+      <PageHero eyebrow="Galeria" title="Registros de quem faz acontecer.">
+        Confira os registros oficiais das ações comunitárias da ONG CES-MT.
+      </PageHero>
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <div role="group" aria-label="Filtrar por categoria" className="flex flex-wrap gap-2">
-          {CATS.map((c) => (
-            <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c}
-              className={cn("rounded-full border px-4 py-2 text-sm font-semibold transition-colors cursor-pointer", cat === c ? "border-navy bg-navy text-primary-foreground" : "border-border hover:border-navy")}>{c}</button>
-          ))}
-        </div>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((i, idx) => (
             <figure key={i.id}>
               <button
@@ -105,12 +86,14 @@ function Galeria() {
               >
                 <img
                   src={i.imageUrl}
-                  alt={`${i.title} — ${i.cat}`}
+                  alt={i.title}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </button>
-              <figcaption className="mt-3"><p className="font-semibold text-navy">{i.title}</p><p className="text-xs uppercase tracking-widest text-cta">{i.cat}</p></figcaption>
+              <figcaption className="mt-3">
+                <p className="font-semibold text-navy">{i.title}</p>
+              </figcaption>
             </figure>
           ))}
         </div>
@@ -124,15 +107,15 @@ function Galeria() {
                     <DialogTitle className="text-lg font-semibold text-navy">
                       {activeItem.title}
                     </DialogTitle>
-                    <DialogDescription className="text-xs font-bold uppercase tracking-widest text-cta">
-                      {activeItem.cat} · Foto {selectedIndex + 1} de {shown.length}
+                    <DialogDescription className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                      Foto {selectedIndex + 1} de {shown.length}
                     </DialogDescription>
                   </div>
                 </div>
                 <div className="relative flex items-center justify-center overflow-hidden rounded-lg bg-surface">
                   <img
                     src={activeItem.imageUrl}
-                    alt={`${activeItem.title} — ${activeItem.cat}`}
+                    alt={activeItem.title}
                     className="max-h-[70vh] w-auto object-contain"
                   />
                   {shown.length > 1 && (
