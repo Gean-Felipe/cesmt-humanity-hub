@@ -94,7 +94,7 @@ function Home() {
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-14 sm:px-6 md:flex-row md:items-center">
           <h2 className="max-w-2xl text-3xl font-semibold">Seu tempo também transforma. Seja voluntário ou fale com a gente.</h2>
           <div className="flex flex-wrap gap-3">
-            <Link to="/contato" className="rounded-md bg-navy px-6 py-3 font-semibold hover:bg-navy-2">Ser voluntário</Link>
+            <Link to="/contato" translate="no" className="notranslate rounded-md bg-navy px-6 py-3 font-semibold hover:bg-navy-2">Seja voluntário</Link>
             <Link to="/contato" className="rounded-md border border-primary-foreground px-6 py-3 font-semibold hover:bg-cta-hover">Contato</Link>
           </div>
         </div>
